@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I9 Componentes Distribuidora | Peças & Componentes para Assistência</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #020c1b;
+      --bg-mid: #002663;
+      --cyan-neon: #00d4ff;
+      --cyan-glow: rgba(0, 212, 255, 0.55);
+      --green-robot: #76ff03;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-deep);
+      color: #ffffff;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .font-rajdhani {
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    /* Fundo tecnológico radial complexo fiel à imagem */
+    .tech-bg {
+      background:
+        radial-gradient(circle at 24% 48%, rgba(0, 180, 255, 0.42) 0%, rgba(0, 82, 180, 0.18) 34%, transparent 62%),
+        radial-gradient(circle at 86% 52%, rgba(0, 150, 255, 0.36) 0%, transparent 50%),
+        radial-gradient(circle at 50% 0%, rgba(0, 110, 230, 0.45) 0%, transparent 65%),
+        linear-gradient(135deg, #010918 0%, #032668 45%, #004bb5 78%, #021436 100%);
+    }
+
+    /* Piso reflexivo inferior */
+    .reflective-floor {
+      background: linear-gradient(
+        180deg,
+        rgba(0, 168, 255, 0.05) 0%,
+        rgba(0, 115, 230, 0.35) 35%,
+        rgba(2, 18, 48, 0.92) 100%
+      );
+      border-top: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 -10px 35px rgba(0, 195, 255, 0.35);
+    }
+
+    /* Animações HUD e Engrenagens */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverseSlow {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.7)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 22px rgba(0, 240, 255, 0.95)); }
+    }
+
+    @keyframes floatPlatform {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hud-spin {
+      animation: spinSlow 48s linear infinite;
+      transform-origin: center;
+    }
+
+    .hud-spin-reverse {
+      animation: spinReverseSlow 34s linear infinite;
+      transform-origin: center;
+    }
+
+    .gear-spin {
+      animation: spinSlow 60s linear infinite;
+      transform-origin: center;
+    }
+
+    .float-item {
+      animation: floatPlatform 3.6s ease-in-out infinite;
+    }
+
+    /* Glassmorphism do Formulário */
+    .glass-card {
+      background: linear-gradient(
+        145deg,
+        rgba(8, 42, 98, 0.52) 0%,
+        rgba(4, 24, 62, 0.68) 100%
+      );
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(56, 217, 255, 0.55);
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.45),
+        inset 0 0 24px rgba(0, 195, 255, 0.16),
+        0 0 18px rgba(0, 180, 255, 0.25);
+    }
+
+    .glass-input {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.06) 100%
+      );
+      border: 1px solid rgba(135, 228, 255, 0.45);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: #38e8ff;
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 14px rgba(0, 217, 255, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .glass-input::placeholder {
+      color: rgba(235, 246, 255, 0.85);
+    }
+
+    /* Botão Azul Brilhante */
+    .btn-cyan-glossy {
+      background: linear-gradient(180deg, #4ce8ff 0%, #0095ff 55%, #0066cc 100%);
+      border: 1px solid #9ef4ff;
+      box-shadow:
+        0 4px 16px rgba(0, 174, 255, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-cyan-glossy:hover {
+      transform: translateY(-1px) scale(1.03);
+      filter: brightness(1.08);
+      box-shadow: 0 6px 22px rgba(0, 212, 255, 0.8);
+    }
+
+    .btn-cyan-glossy:active {
+      transform: scale(0.98);
+    }
+
+    /* Barra inferior de benefícios */
+    .benefits-bar {
+      background: linear-gradient(
+        90deg,
+        rgba(3, 25, 68, 0.72) 0%,
+        rgba(6, 42, 108, 0.8) 50%,
+        rgba(3, 25, 68, 0.72) 100%
+      );
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 217, 255, 0.45);
+      box-shadow: 0 0 25px rgba(0, 168, 255, 0.28);
+    }
+
+    /* Botão WhatsApp */
+    .whatsapp-bubble {
+      background: radial-gradient(circle at 30% 25%, #5eff82 0%, #19d649 55%, #0ea333 100%);
+      border: 2.5px solid #a8ffbe;
+      box-shadow:
+        0 8px 26px rgba(25, 214, 73, 0.55),
+        inset 0 2px 5px rgba(255, 255, 255, 0.75);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .whatsapp-bubble:hover {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow: 0 12px 34px rgba(46, 255, 102, 0.8);
+    }
+
+    /* Plataforma Holográfica */
+    .holo-disc {
+      background: radial-gradient(
+        ellipse at center,
+        rgba(140, 245, 255, 0.9) 0%,
+        rgba(0, 185, 255, 0.55) 42%,
+        rgba(0, 110, 255, 0.15) 70%,
+        transparent 76%
+      );
+      box-shadow: 0 0 32px rgba(0, 212, 255, 0.75);
+    }
+
+    /* Efeito de brilho metálico do texto "19" */
+    .text-chrome {
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, #94a3b8 52%, #f8fafc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
+    }
+
+    .text-electric-blue {
+      background: linear-gradient(180deg, #67e8f9 0%, #0284c7 52%, #0369a1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 8px rgba(0, 180, 255, 0.6));
+    }
+  </style>
+</head>
+<body class="tech-bg relative select-none">
+  <!-- CAMADA 1: FUNDO PARALLAX (HUD CÍRCULOS, ENGRENAGENS E FEIXES NEON) -->
+  <div id="parallax-bg" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Feixe luminoso diagonal superior esquerdo -->
+    <div
+      data-depth="0.02"
+      class="parallax-layer absolute -top-24 -left-24 w-[65vw] h-[36vh] rounded-full opacity-70"
+      style="background: radial-gradient(ellipse at center, rgba(0, 225, 255, 0.45) 0%, transparent 70%); transform: rotate(-18deg);"
+    ></div>
+
+    <!-- HUD Tecnológico Circular Atrás do Robô (Esquerda) -->
+    <div
+      data-depth="0.035"
+      class="parallax-layer absolute left-[-14%] lg:left-[-4%] top-[4%] w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] lg:w-[780px] lg:h-[780px] opacity-80"
+    >
+      <svg viewBox="0 0 600 600" class="w-full h-full">
+        <defs>
+          <radialGradient id="hudGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.45" />
+            <stop offset="65%" stop-color="#0077ff" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#001b44" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="300" r="285" fill="url(#hudGlow)" />
+        <!-- Anel externo tracejado -->
+        <circle cx="300" cy="300" r="272" fill="none" stroke="#00d8ff" stroke-width="2" stroke-dasharray="18 10 4 10" opacity="0.65" class="hud-spin" />
+        <!-- Anel técnico segmentado -->
+        <circle cx="300" cy="300" r="242" fill="none" stroke="#38bdf8" stroke-width="7" stroke-dasharray="85 28 14 28" opacity="0.45" class="hud-spin-reverse" />
+        <!-- Anel fino interno -->
+        <circle cx="300" cy="300" r="210" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.7" class="hud-spin" />
+        <!-- Arcos brilhantes HUD -->
+        <path d="M 300 40 A 260 260 0 0 1 545 215" fill="none" stroke="#67e8f9" stroke-width="4" stroke-linecap="round" opacity="0.85" />
+        <path d="M 85 445 A 260 260 0 0 1 55 210" fill="none" stroke="#00b4ff" stroke-width="5" stroke-linecap="round" opacity="0.75" />
+      </svg>
+    </div>
+
+    <!-- Engrenagem Superior Direita -->
+    <div
+      data-depth="0.05"
+      class="parallax-layer absolute -top-20 -right-16 w-[280px] h-[280px] sm:w-[380px] sm:h-[380px] opacity-30"
+    >
+      <svg viewBox="0 0 200 200" class="w-full h-full gear-spin">
+        <path
+          fill="#60a5fa"
+          d="M100 18 L112 18 L116 34 A68 68 0 0 1 134 41 L148 31 L157 40 L147 54 A68 68 0 0 1 154 72 L170 76 L170 88 L154 92 A68 68 0 0 1 147 110 L157 124 L148 133 L134 123 A68 68 0 0 1 116 130 L112 146 L100 146 L96 130 A68 68 0 0 1 78 123 L64 133 L55 124 L65 110 A68 68 0 0 1 58 92 L42 88 L42 76 L58 72 A68 68 0 0 1 65 54 L55 40 L64 31 L78 41 A68 68 0 0 1 96 34 Z M106 54 A28 28 0 1 0 106 110 A28 28 0 1 0 106 54 Z"
+        />
+      </svg>
+    </div>
+
+    <!-- Engrenagem Inferior Esquerda -->
+    <div
+      data-depth="0.045"
+      class="parallax-layer absolute bottom-12 -left-16 w-[240px] h-[240px] opacity-25"
+    >
+      <svg viewBox="0 0 200 200" class="w-full h-full hud-spin-reverse">
+        <path
+          fill="#38bdf8"
+          d="M100 18 L112 18 L116 34 A68 68 0 0 1 134 41 L148 31 L157 40 L147 54 A68 68 0 0 1 154 72 L170 76 L170 88 L154 92 A68 68 0 0 1 147 110 L157 124 L148 133 L134 123 A68 68 0 0 1 116 130 L112 146 L100 146 L96 130 A68 68 0 0 1 78 123 L64 133 L55 124 L65 110 A68 68 0 0 1 58 92 L42 88 L42 76 L58 72 A68 68 0 0 1 65 54 L55 40 L64 31 L78 41 A68 68 0 0 1 96 34 Z M106 54 A28 28 0 1 0 106 110 A28 28 0 1 0 106 54 Z"
+        />
+      </svg>
+    </div>
+
+    <!-- Partículas / Pontos Tecnológicos Flutuantes -->
+    <div id="particles-container" class="absolute inset-0"></div>
+
+    <!-- Piso Reflexivo na Base -->
+    <div class="reflective-floor absolute bottom-0 inset-x-0 h-[14vh] lg:h-[16vh]"></div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL (HERO 100DVH) -->
+  <main class="relative z-10 min-h-[100dvh] max-w-[1440px] mx-auto px-4 sm:px-8 pt-4 pb-5 flex flex-col justify-between">
+    
+    <!-- GRID SUPERIOR / CENTRAL -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center flex-1 my-auto">
+      
+      <!-- COLUNA ESQUERDA (5 cols): MASCOTE ROBÔ VERDE INTERATIVO -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-end relative order-1 lg:order-1 pt-2 lg:pt-4">
+        <!-- Indicador discreto de interatividade -->
+        <div class="mb-1 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-400/40 text-[11px] text-cyan-200 tracking-wider uppercase flex items-center gap-2 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-[#76ff03] animate-ping"></span>
+          <span>Mova o cursor para interagir</span>
+        </div>
+
+        <!-- Container do Robô SVG 3D Articulado + Reflexo -->
+        <div id="robot-stage" class="relative w-[290px] sm:w-[360px] lg:w-[440px] xl:w-[475px] aspect-[440/530] flex items-center justify-center">
+          <!-- Luz ambiente verde/ciano atrás do robô -->
+          <div class="absolute inset-8 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none"></div>
+
+          <svg
+            id="android-robot-svg"
+            viewBox="0 0 460 560"
+            class="w-full h-full overflow-visible drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)]"
+            aria-label="Mascote Robô Verde 19 Componentes"
+          >
+            <defs>
+              <!-- Gradiente metálico principal verde neon -->
+              <linearGradient id="greenBodyGrad" x1="15%" y1="10%" x2="88%" y2="85%">
+                <stop offset="0%" stop-color="#d4ff7a" />
+                <stop offset="22%" stop-color="#8cf41c" />
+                <stop offset="58%" stop-color="#58c400" />
+                <stop offset="88%" stop-color="#2c7a00" />
+                <stop offset="100%" stop-color="#1b4d00" />
+              </linearGradient>
+
+              <!-- Gradiente da Cabeça com brilho especular forte -->
+              <radialGradient id="greenHeadGrad" cx="38%" cy="28%" r="68%">
+                <stop offset="0%" stop-color="#ebffad" />
+                <stop offset="24%" stop-color="#9eff29" />
+                <stop offset="62%" stop-color="#57c700" />
+                <stop offset="90%" stop-color="#297300" />
+                <stop offset="100%" stop-color="#194700" />
+              </radialGradient>
+
+              <!-- Reflexo especular branco suave -->
+              <linearGradient id="specularShine" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+
+              <!-- Metal escuro das juntas/articulações -->
+              <linearGradient id="darkJointGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0f172a" />
+                <stop offset="35%" stop-color="#475569" />
+                <stop offset="55%" stop-color="#94a3b8" />
+                <stop offset="80%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#090d16" />
+              </linearGradient>
+
+              <!-- Olho preto brilhante -->
+              <radialGradient id="eyeGrad" cx="35%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="45%" stop-color="#090d16" />
+                <stop offset="100%" stop-color="#000000" />
+              </radialGradient>
+
+              <!-- Sombra de contato no chão -->
+              <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#000814" stop-opacity="0.85" />
+                <stop offset="65%" stop-color="#001b44" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#001b44" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Sombra no piso -->
+            <ellipse cx="230" cy="512" rx="135" ry="22" fill="url(#floorShadow)" />
+
+            <!-- REFLEXO INVERTIDO NO CHÃO (SUTIL) -->
+            <g opacity="0.22" transform="translate(0, 1020) scale(1, -1)">
+              <rect x="148" y="385" width="66" height="110" rx="22" fill="#64dd17" />
+              <rect x="246" y="385" width="66" height="110" rx="22" fill="#64dd17" />
+            </g>
+
+            <!-- ================= CORPO (TRONCO + PERNAS + BRAÇOS CRUZADOS) ================= -->
+            <g id="robot-torso-group">
+              <!-- PERNA ESQUERDA -->
+              <g id="leg-left">
+                <!-- Junta superior da coxa -->
+                <rect x="160" y="368" width="44" height="24" rx="8" fill="url(#darkJointGrad)" />
+                <!-- Coxa -->
+                <rect x="146" y="382" width="70" height="58" rx="22" fill="url(#greenBodyGrad)" stroke="#a3ff47" stroke-width="1" />
+                <ellipse cx="168" cy="404" rx="10" ry="20" fill="url(#specularShine)" opacity="0.55" />
+                <!-- Junta do Joelho -->
+                <rect x="152" y="434" width="58" height="18" rx="9" fill="url(#darkJointGrad)" />
+                <!-- Canela / Pé Robótico -->
+                <path d="M 144 452 Q 144 444 156 444 L 206 444 Q 218 444 218 452 L 222 496 Q 222 510 204 510 L 154 510 Q 138 510 140 496 Z" fill="url(#greenBodyGrad)" stroke="#9aff38" stroke-width="1" />
+                <!-- Detalhe painel do pé -->
+                <path d="M 145 485 L 217 485" stroke="#1b4d00" stroke-width="3" />
+                <ellipse cx="165" cy="466" rx="9" ry="16" fill="url(#specularShine)" opacity="0.5" />
+              </g>
+
+              <!-- PERNA DIREITA -->
+              <g id="leg-right">
+                <rect x="256" y="368" width="44" height="24" rx="8" fill="url(#darkJointGrad)" />
+                <rect x="244" y="382" width="70" height="58" rx="22" fill="url(#greenBodyGrad)" stroke="#a3ff47" stroke-width="1" />
+                <ellipse cx="266" cy="404" rx="10" ry="20" fill="url(#specularShine)" opacity="0.55" />
+                <rect x="250" y="434" width="58" height="18" rx="9" fill="url(#darkJointGrad)" />
+                <path d="M 242 452 Q 242 444 254 444 L 304 444 Q 316 444 316 452 L 322 496 Q 322 510 304 510 L 254 510 Q 238 510 240 496 Z" fill="url(#greenBodyGrad)" stroke="#9aff38" stroke-width="1" />
+                <path d="M 243 485 L 317 485" stroke="#1b4d00" stroke-width="3" />
+                <ellipse cx="265" cy="466" rx="9" ry="16" fill="url(#specularShine)" opacity="0.5" />
+              </g>
+
+              <!-- TRONCO PRINCIPAL -->
+              <g id="torso-core">
+                <!-- Coluna do pescoço escura -->
+                <rect x="135" y="196" width="190" height="26" rx="10" fill="url(#darkJointGrad)" />
+                <!-- Corpo cilíndrico arredondado -->
+                <path
+                  d="M 128 214 L 332 214 L 332 344 Q 332 378 294 378 L 166 378 Q 128 378 128 344 Z"
+                  fill="url(#greenBodyGrad)"
+                  stroke="#b4ff5c"
+                  stroke-width="1.2"
+                />
+                <!-- Brilho lateral esquerdo do tronco -->
+                <path
+                  d="M 142 226 Q 155 226 155 245 L 155 342 Q 155 358 142 358 Z"
+                  fill="url(#specularShine)"
+                  opacity="0.55"
+                />
+              </g>
+
+              <!-- BRAÇOS CRUZADOS EM 3D -->
+              <g id="crossed-arms">
+                <!-- Ombro Esquerdo -->
+                <ellipse cx="114" cy="248" rx="28" ry="36" transform="rotate(-14 114 248)" fill="url(#greenBodyGrad)" stroke="#b4ff5c" stroke-width="1" />
+                <ellipse cx="106" cy="238" rx="10" ry="18" transform="rotate(-14 106 238)" fill="url(#specularShine)" opacity="0.7" />
+                <!-- Junta Cotovelo Esquerdo -->
+                <path d="M 94 275 Q 112 288 136 276 L 142 296 Q 114 308 92 292 Z" fill="url(#darkJointGrad)" />
+
+                <!-- Ombro Direito -->
+                <ellipse cx="346" cy="248" rx="28" ry="36" transform="rotate(14 346 248)" fill="url(#greenBodyGrad)" stroke="#b4ff5c" stroke-width="1" />
+                <ellipse cx="338" cy="238" rx="10" ry="18" transform="rotate(14 338 238)" fill="url(#specularShine)" opacity="0.6" />
+                <!-- Junta Cotovelo Direito -->
+                <path d="M 366 275 Q 348 288 324 276 L 318 296 Q 346 308 368 292 Z" fill="url(#darkJointGrad)" />
+
+                <!-- Antebraço Inferior (Direito cruzando por baixo) -->
+                <g>
+                  <rect
+                    x="128"
+                    y="272"
+                    width="216"
+                    height="44"
+                    rx="22"
+                    transform="rotate(-8 236 294)"
+                    fill="url(#greenBodyGrad)"
+                    stroke="#9eff38"
+                    stroke-width="1.2"
+                  />
+                  <!-- Mão / Punho esquerdo segurando -->
+                  <rect x="116" y="284" width="36" height="36" rx="14" fill="url(#greenBodyGrad)" stroke="#76ff03" stroke-width="1" />
+                  <path d="M 128 286 L 128 318 M 139 286 L 139 318" stroke="#1b4d00" stroke-width="2.5" />
+                </g>
+
+                <!-- Antebraço Superior (Esquerdo cruzando por cima com destaque) -->
+                <g>
+                  <rect
+                    x="114"
+                    y="258"
+                    width="224"
+                    height="46"
+                    rx="23"
+                    transform="rotate(10 226 281)"
+                    fill="url(#greenBodyGrad)"
+                    stroke="#ccff80"
+                    stroke-width="1.4"
+                  />
+                  <!-- Brilho especular longo no antebraço superior -->
+                  <rect
+                    x="140"
+                    y="264"
+                    width="165"
+                    height="11"
+                    rx="5.5"
+                    transform="rotate(10 226 281)"
+                    fill="url(#specularShine)"
+                    opacity="0.72"
+                  />
+                  <!-- Punho/Dedos direitos apoiados no braço -->
+                  <rect x="312" y="274" width="38" height="34" rx="13" transform="rotate(10 331 291)" fill="url(#greenBodyGrad)" stroke="#a3ff47" stroke-width="1" />
+                  <path d="M 323 275 L 319 306 M 335 277 L 331 308" stroke="#1b4d00" stroke-width="2.5" />
+                </g>
+              </g>
+            </g>
+
+            <!-- ================= CABEÇA INTERATIVA (SEGUE O MOUSE COM LERP 3D) ================= -->
+            <g id="robot-head-pivot" transform="translate(230, 198)">
+              <!-- Grupo interno que recebe translação/rotação suave -->
+              <g id="robot-head-animated" transform="translate(-230, -198)">
+                
+                <!-- ANTENA ESQUERDA -->
+                <g id="antenna-left" transform-origin="166 105">
+                  <line x1="168" y1="108" x2="142" y2="62" stroke="#1b4d00" stroke-width="12" stroke-linecap="round" />
+                  <line x1="168" y1="108" x2="142" y2="62" stroke="url(#greenBodyGrad)" stroke-width="10" stroke-linecap="round" />
+                  <circle cx="141" cy="60" r="10" fill="url(#greenHeadGrad)" stroke="#ccff80" stroke-width="1" />
+                  <circle cx="138" cy="57" r="3.5" fill="#ffffff" opacity="0.85" />
+                </g>
+
+                <!-- ANTENA DIREITA -->
+                <g id="antenna-right" transform-origin="294 105">
+                  <line x1="292" y1="108" x2="318" y2="62" stroke="#1b4d00" stroke-width="12" stroke-linecap="round" />
+                  <line x1="292" y1="108" x2="318" y2="62" stroke="url(#greenBodyGrad)" stroke-width="10" stroke-linecap="round" />
+                  <circle cx="319" cy="60" r="10" fill="url(#greenHeadGrad)" stroke="#ccff80" stroke-width="1" />
+                  <circle cx="316" cy="57" r="3.5" fill="#ffffff" opacity="0.85" />
+                </g>
+
+                <!-- CÚPULA PRINCIPAL DA CABEÇA -->
+                <path
+                  d="M 122 194 C 122 118, 170 84, 230 84 C 290 84, 338 118, 338 194 Q 338 202 326 202 L 134 202 Q 122 202 122 194 Z"
+                  fill="url(#greenHeadGrad)"
+                  stroke="#c8ff75"
+                  stroke-width="1.5"
+                />
+
+                <!-- Reflexo Glossy Superior Esquerdo na Cúpula -->
+                <ellipse
+                  cx="176"
+                  cy="118"
+                  rx="36"
+                  ry="16"
+                  transform="rotate(-26 176 118)"
+                  fill="url(#specularShine)"
+                  opacity="0.78"
+                />
+                <!-- Reflexo Secundário Direito -->
+                <ellipse
+                  cx="288"
+                  cy="122"
+                  rx="22"
+                  ry="10"
+                  transform="rotate(28 288 122)"
+                  fill="url(#specularShine)"
+                  opacity="0.45"
+                />
+
+                <!-- ================= ROSTO (OLHOS + SORRISO COM PARALLAX FACIAL 3D) ================= -->
+                <g id="robot-face-features">
+                  <!-- OLHO ESQUERDO -->
+                  <g id="eye-left-group" transform="translate(178, 146)">
+                    <!-- Órbita sutil -->
+                    <ellipse cx="0" cy="0" rx="16.5" ry="18.5" fill="#1b4d00" opacity="0.45" />
+                    <!-- Globo ocular preto brilhante -->
+                    <ellipse id="eye-left-ball" cx="0" cy="0" rx="15" ry="17" fill="url(#eyeGrad)" stroke="#0f172a" stroke-width="1.5" />
+                    <!-- Pupila / Reflexos de luz -->
+                    <g id="eye-left-glint">
+                      <ellipse cx="-4.5" cy="-5.5" rx="4.5" ry="6" transform="rotate(-18 -4.5 -5.5)" fill="#ffffff" opacity="0.92" />
+                      <circle cx="5" cy="6" r="2.2" fill="#7dd3fc" opacity="0.75" />
+                    </g>
+                    <!-- Pálpebra para piscar -->
+                    <ellipse id="eyelid-left" cx="0" cy="0" rx="16" ry="0" fill="#68d600" />
+                  </g>
+
+                  <!-- OLHO DIREITO -->
+                  <g id="eye-right-group" transform="translate(278, 146)">
+                    <ellipse cx="0" cy="0" rx="16.5" ry="18.5" fill="#1b4d00" opacity="0.45" />
+                    <ellipse id="eye-right-ball" cx="0" cy="0" rx="15" ry="17" fill="url(#eyeGrad)" stroke="#0f172a" stroke-width="1.5" />
+                    <g id="eye-right-glint">
+                      <ellipse cx="-4.5" cy="-5.5" rx="4.5" ry="6" transform="rotate(-18 -4.5 -5.5)" fill="#ffffff" opacity="0.92" />
+                      <circle cx="5" cy="6" r="2.2" fill="#7dd3fc" opacity="0.75" />
+                    </g>
+                    <!-- Pálpebra para piscar -->
+                    <ellipse id="eyelid-right" cx="0" cy="0" rx="16" ry="0" fill="#68d600" />
+                  </g>
+
+                  <!-- SORRISO CARISMÁTICO -->
+                  <g id="robot-mouth" transform="translate(228, 168)">
+                    <!-- Sombra interna da boca -->
+                    <path
+                      d="M -22 -2 Q 0 18 22 -2"
+                      fill="none"
+                      stroke="#0a121e"
+                      stroke-width="8.5"
+                      stroke-linecap="round"
+                    />
+                    <!-- Brilho na borda inferior do sorriso -->
+                    <path
+                      d="M -18 2 Q 0 18 18 2"
+                      fill="none"
+                      stroke="#a3ff47"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      opacity="0.7"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- COLUNA DIREITA (7 cols): LOGO, SLOGAN, FORMULÁRIO E VITRINE -->
+      <div class="lg:col-span-7 flex flex-col justify-between space-y-5 order-2 lg:order-2">
+        
+        <!-- 3. CABEÇALHO / MARCA (I9 COMPONENTES DISTRIBUIDORA) -->
+        <header class="flex flex-col items-center lg:items-end text-center lg:text-right">
+          <div class="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 relative">
+            <!-- Emblema "19" com órbita e engrenagem -->
+            <div class="relative flex items-center justify-center px-3 py-1">
+              <!-- Órbita azul brilhante -->
+              <svg viewBox="0 0 180 115" class="w-[145px] sm:w-[175px] h-auto overflow-visible">
+                <defs>
+                  <linearGradient id="orbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="50%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#e0f2fe" />
+                  </linearGradient>
+                </defs>
+                <!-- Dentes de engrenagem na base esquerda -->
+                <path
+                  d="M 22 76 L 16 86 L 24 91 L 31 83 L 38 88 L 34 99 L 44 103 L 49 92 L 58 94 L 58 106 L 69 106 L 70 94 L 79 92 L 84 102 L 93 97 L 88 87"
+                  fill="#e2e8f0"
+                  stroke="#0f172a"
+                  stroke-width="1"
+                />
+                <!-- Arco orbital envolvente -->
+                <path
+                  d="M 32 34 C 55 4, 152 -2, 166 36 C 178 70, 112 102, 46 92 C 12 86, 4 62, 24 44"
+                  fill="none"
+                  stroke="url(#orbitGrad)"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                />
+                <!-- Número 1 (Prata Metálico) -->
+                <text
+                  x="34"
+                  y="76"
+                  class="font-orbitron font-black italic"
+                  font-size="68"
+                  fill="#f8fafc"
+                  stroke="#0f172a"
+                  stroke-width="2"
+                >I</text>
+                <!-- Número 9 (Azul Elétrico) -->
+                <text
+                  x="76"
+                  y="76"
+                  class="font-orbitron font-black italic"
+                  font-size="72"
+                  fill="#0ea5e9"
+                  stroke="#bae6fd"
+                  stroke-width="1.5"
+                >9</text>
+              </svg>
+            </div>
+
+            <!-- Texto COMPONENTES + Faixa DISTRIBUIDORA -->
+            <div class="flex flex-col items-center sm:items-start">
+              <h1 class="font-orbitron font-black italic text-2xl sm:text-3xl xl:text-[34px] tracking-wider text-chrome leading-none">
+                COMPONENTES
+              </h1>
+              <div class="mt-1.5 px-4 py-1 rounded-sm bg-gradient-to-r from-[#00d2ff] via-[#0099ff] to-[#00d2ff] shadow-[0_0_16px_rgba(0,210,255,0.65)] transform -skew-x-12">
+                <span class="block transform skew-x-12 font-orbitron font-extrabold text-[11px] sm:text-xs tracking-[0.26em] text-[#020c1b]">
+                  DISTRIBUIDORA
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slogan com destaque em ciano -->
+          <p class="mt-3 font-rajdhani font-bold italic text-xl sm:text-2xl xl:text-[27px] leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] max-w-xl">
+            Qualidade, variedade e o melhor preço para sua
+            <span class="text-[#22e6ff] underline decoration-[#00b4ff] decoration-2 underline-offset-4">assistência!</span>
+          </p>
+        </header>
+
+        <!-- ÁREA CENTRAL: FORMULÁRIO GLASSMORPHISM + VITRINE DE PRODUTOS -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          
+          <!-- 4. FORMULÁRIO GLASSMORPHISM (Centro-Direita - 6 cols) -->
+          <div class="md:col-span-6">
+            <form id="contact-form" class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 relative overflow-hidden">
+              <!-- Reflexo diagonal sutil no vidro -->
+              <div class="pointer-events-none absolute -top-12 -left-12 w-48 h-48 bg-white/10 rotate-45 blur-md"></div>
+
+              <div>
+                <label for="input-nome" class="sr-only">Nome</label>
+                <input
+                  id="input-nome"
+                  type="text"
+                  required
+                  placeholder="Nome"
+                  class="glass-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base text-white font-medium"
+                />
+              </div>
+
+              <div>
+                <label for="input-email" class="sr-only">E-mail</label>
+                <input
+                  id="input-email"
+                  type="email"
+                  required
+                  placeholder="E-mail"
+                  class="glass-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base text-white font-medium"
+                />
+              </div>
+
+              <div>
+                <label for="input-mensagem" class="sr-only">Escreva aqui</label>
+                <textarea
+                  id="input-mensagem"
+                  rows="3"
+                  required
+                  placeholder="Escreva aqui"
+                  class="glass-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base text-white font-medium resize-none"
+                ></textarea>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
+                <span id="form-feedback" class="text-xs font-medium text-cyan-200 opacity-0 transition-opacity duration-300">
+                  Mensagem enviada com sucesso!
+                </span>
+                <button
+                  type="submit"
+                  class="btn-cyan-glossy ml-auto px-6 py-2 rounded-xl font-bold text-sm sm:text-base text-white tracking-wide cursor-pointer"
+                >
+                  Enviar
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 5. VITRINE / CARROSSEL INTERATIVO DE PRODUTOS (Direita - 6 cols) -->
+          <div class="md:col-span-6 flex flex-col items-center justify-center">
+            <div class="relative w-full max-w-[360px] flex items-center justify-between px-1">
+              
+              <!-- Seta Anterior (<) -->
+              <button
+                id="carousel-prev"
+                type="button"
+                aria-label="Categoria anterior"
+                class="z-20 w-9 h-9 rounded-full bg-cyan-950/75 hover:bg-cyan-500/40 border border-cyan-300/70 flex items-center justify-center text-white shadow-[0_0_12px_rgba(0,212,255,0.5)] transition transform hover:scale-110 active:scale-95 cursor-pointer"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <!-- Palco Holográfico dos Produtos -->
+              <div class="relative flex-1 h-[210px] flex flex-col items-center justify-end mx-1">
+                <!-- Ilustrações Dinâmicas da Vitrine -->
+                <div id="carousel-visual" class="float-item z-10 w-full h-[175px] flex items-center justify-center transition-all duration-300">
+                  <!-- Slide 0 (Padrão fiel à imagem: iPhones + Microchip + Capacitor + Resistor) -->
+                </div>
+
+                <!-- Plataforma Holográfica Azul Brilhante -->
+                <div class="holo-disc w-[235px] h-[30px] rounded-[100%] -mt-3 relative flex items-center justify-center">
+                  <div class="w-[175px] h-[16px] rounded-[100%] border border-white/80 bg-cyan-200/40"></div>
+                </div>
+              </div>
+
+              <!-- Seta Próximo (>) -->
+              <button
+                id="carousel-next"
+                type="button"
+                aria-label="Próxima categoria"
+                class="z-20 w-9 h-9 rounded-full bg-cyan-950/75 hover:bg-cyan-500/40 border border-cyan-300/70 flex items-center justify-center text-white shadow-[0_0_12px_rgba(0,212,255,0.5)] transition transform hover:scale-110 active:scale-95 cursor-pointer"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Título da Categoria Ativa -->
+            <p id="carousel-caption" class="mt-3 text-center font-rajdhani font-bold text-base sm:text-lg text-white tracking-wide drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
+              iPhones, Tampas, Carcaças e Componentes
+            </p>
+
+            <!-- Indicadores (Dots) -->
+            <div id="carousel-dots" class="mt-2.5 flex items-center gap-2.5">
+              <button type="button" data-index="0" aria-label="Slide 1" class="carousel-dot w-3 h-3 rounded-full bg-[#22e6ff] shadow-[0_0_10px_#22e6ff] transition-all cursor-pointer"></button>
+              <button type="button" data-index="1" aria-label="Slide 2" class="carousel-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-cyan-300 transition-all cursor-pointer"></button>
+              <button type="button" data-index="2" aria-label="Slide 3" class="carousel-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-cyan-300 transition-all cursor-pointer"></button>
+              <button type="button" data-index="3" aria-label="Slide 4" class="carousel-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-cyan-300 transition-all cursor-pointer"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. BARRA INFERIOR DE BENEFÍCIOS & BOTÃO FLUTUANTE WHATSAPP -->
+    <footer class="relative z-20 mt-4 lg:mt-2 flex flex-col sm:flex-row items-center justify-end gap-4">
+      <!-- Barra Translúcida com 5 Benefícios -->
+      <div class="benefits-bar w-full lg:w-[68%] rounded-2xl px-3 py-3 sm:px-5 sm:py-3.5 grid grid-cols-2 sm:grid-cols-5 gap-y-3 sm:gap-y-0 items-center text-center">
+        
+        <!-- Item 1: Tampas Traseiras -->
+        <div class="flex flex-col items-center justify-center px-2 sm:border-r border-cyan-400/45 group">
+          <svg class="w-7 h-7 text-white mb-1 group-hover:text-cyan-300 transition" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect x="6" y="2" width="12" height="20" rx="2.5" />
+            <rect x="8" y="4" width="4" height="4" rx="1" />
+          </svg>
+          <span class="text-xs sm:text-[13px] font-semibold leading-tight text-slate-100">Tampas<br/>Traseiras</span>
+        </div>
+
+        <!-- Item 2: Carcaças -->
+        <div class="flex flex-col items-center justify-center px-2 sm:border-r border-cyan-400/45 group">
+          <svg class="w-7 h-7 text-white mb-1 group-hover:text-cyan-300 transition" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect x="6" y="2" width="12" height="20" rx="2.5" />
+            <circle cx="12" cy="18.5" r="0.8" fill="currentColor" />
+            <path d="M10 4.5h4" stroke-linecap="round" />
+          </svg>
+          <span class="text-xs sm:text-[13px] font-semibold leading-tight text-slate-100">Carcaças</span>
+        </div>
+
+        <!-- Item 3: Peças em Geral -->
+        <div class="flex flex-col items-center justify-center px-2 sm:border-r border-cyan-400/45 group">
+          <svg class="w-7 h-7 text-white mb-1 group-hover:text-cyan-300 transition" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke-linecap="round" />
+          </svg>
+          <span class="text-xs sm:text-[13px] font-semibold leading-tight text-slate-100">Peças<br/>em Geral</span>
+        </div>
+
+        <!-- Item 4: Compra Segura -->
+        <div class="flex flex-col items-center justify-center px-2 sm:border-r border-cyan-400/45 group">
+          <svg class="w-7 h-7 text-white mb-1 group-hover:text-cyan-300 transition" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path d="M12 2l7 3v6c0 5-3.5 9.5-7 11-3.5-1.5-7-6-7-11V5l7-3z" />
+            <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="text-xs sm:text-[13px] font-semibold leading-tight text-slate-100">Compra<br/>Segura</span>
+        </div>
+
+        <!-- Item 5: Entrega para todo o Brasil -->
+        <div class="col-span-2 sm:col-span-1 flex flex-col items-center justify-center px-2 group">
+          <svg class="w-7 h-7 text-white mb-1 group-hover:text-cyan-300 transition" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+            <path d="M3 7h11v8H3zM14 10h4l3 3v2h-7v-5z" stroke-linejoin="round" />
+            <circle cx="7" cy="17" r="2" />
+            <circle cx="17" cy="17" r="2" />
+            <path d="M1 10h2M1 13h2" stroke-linecap="round" />
+          </svg>
+          <span class="text-xs sm:text-[13px] font-semibold leading-tight text-slate-100">Entrega<br/>para todo o Brasil</span>
+        </div>
+      </div>
+
+      <!-- Botão WhatsApp Estilo Balão Verde Brilhante -->
+      <a
+        href="https://wa.me/5521995871966?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20da%2019%20Componentes%20Distribuidora."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chame aqui no WhatsApp"
+        class="whatsapp-bubble shrink-0 w-[96px] h-[96px] sm:w-[104px] sm:h-[104px] rounded-full rounded-bl-md flex flex-col items-center justify-center text-white shadow-2xl cursor-pointer"
+      >
+        <svg class="w-10 h-10 mb-0.5 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.265h.004c5.515 0 9.969-4.454 9.969-9.969A9.936 9.936 0 0 0 12.031 2zm5.805 14.129c-.244.688-1.422 1.316-1.976 1.398-.508.075-1.15.107-1.856-.117-.428-.136-.977-.318-1.68-.622-2.957-1.276-4.888-4.254-5.036-4.451-.147-.197-1.202-1.599-1.202-3.05 0-1.451.76-2.164 1.03-2.459.27-.295.589-.369.785-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.245.59.834 2.035.907 2.183.074.147.123.319.025.516-.098.197-.147.319-.295.491-.147.172-.31.384-.442.516-.147.147-.301.307-.129.602.172.295.764 1.26 1.64 2.041 1.127 1.005 2.077 1.316 2.372 1.464.295.147.467.123.639-.074.172-.197.737-.86.933-1.155.197-.295.393-.246.663-.147.27.098 1.718.81 2.013.958.295.147.491.221.565.344.073.123.073.713-.171 1.401z" />
+        </svg>
+        <span class="text-[11px] font-extrabold tracking-tight drop-shadow">Chame aqui</span>
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * 1. GERAÇÃO DE PARTÍCULAS DE FUNDO TECNOLÓGICO
+     */
+    (function initParticles() {
+      const container = document.getElementById('particles-container');
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('div');
+        const size = Math.random() * 3 + 1.5;
+        dot.style.position = 'absolute';
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.borderRadius = '9999px';
+        dot.style.backgroundColor = i % 3 === 0 ? '#76ff03' : '#38bdf8';
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.opacity = `${Math.random() * 0.55 + 0.2}`;
+        dot.style.boxShadow = `0 0 ${size * 3}px ${i % 3 === 0 ? '#76ff03' : '#00d4ff'}`;
+        container.appendChild(dot);
+      }
+    })();
+
+    /**
+     * 2. CONTROLE DE MOVIMENTO DO ROBÔ (CABEÇA, OLHOS, ANTENAS E RESPIRAÇÃO) + PARALLAX
+     * Utiliza requestAnimationFrame a 60fps com interpolação linear suave (Lerp).
+     */
+    (function initRobotAndParallax() {
+      const robotHeadAnimated = document.getElementById('robot-head-animated');
+      const robotFaceFeatures = document.getElementById('robot-face-features');
+      const eyeLeftGlint = document.getElementById('eye-left-glint');
+      const eyeRightGlint = document.getElementById('eye-right-glint');
+      const eyeLeftBall = document.getElementById('eye-left-ball');
+      const eyeRightBall = document.getElementById('eye-right-ball');
+      const antennaLeft = document.getElementById('antenna-left');
+      const antennaRight = document.getElementById('antenna-right');
+      const robotTorso = document.getElementById('robot-torso-group');
+      const robotStage = document.getElementById('robot-stage');
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+
+      // Coordenadas normalizadas alvo (-1 a +1)
+      let targetX = 0;
+      let targetY = 0;
+
+      // Coordenadas interpoladas atuais
+      let currentX = 0;
+      let currentY = 0;
+
+      // Captura movimento do mouse na janela
+      window.addEventListener('mousemove', (e) => {
+        const rect = robotStage.getBoundingClientRect();
+        const robotCenterX = rect.left + rect.width * 0.5;
+        const robotCenterY = rect.top + rect.height * 0.34;
+
+        // Calcula vetor relativo da posição do mouse em relação à cabeça do robô
+        const dx = (e.clientX - robotCenterX) / (window.innerWidth * 0.55);
+        const dy = (e.clientY - robotCenterY) / (window.innerHeight * 0.55);
+
+        targetX = Math.max(-1, Math.min(1, dx));
+        targetY = Math.max(-1, Math.min(1, dy));
+      });
+
+      // Suporte para toque em dispositivos móveis
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const touch = e.touches[0];
+          const rect = robotStage.getBoundingClientRect();
+          const robotCenterX = rect.left + rect.width * 0.5;
+          const robotCenterY = rect.top + rect.height * 0.34;
+
+          const dx = (touch.clientX - robotCenterX) / (window.innerWidth * 0.55);
+          const dy = (touch.clientY - robotCenterY) / (window.innerHeight * 0.55);
+
+          targetX = Math.max(-1, Math.min(1, dx));
+          targetY = Math.max(-1, Math.min(1, dy));
+        }
+      }, { passive: true });
+
+      // Retorna suavemente ao centro quando o cursor sai da tela
+      document.addEventListener('mouseleave', () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      let startTime = performance.now();
+
+      function animate(now) {
+        const elapsed = (now - startTime) * 0.001;
+
+        // Interpolação suave (Lerp)
+        const ease = 0.085;
+        currentX += (targetX - currentX) * ease;
+        currentY += (targetY - currentY) * ease;
+
+        // Respiração sutil no tronco
+        const breathY = Math.sin(elapsed * 2.2) * 2.4;
+        const breathScale = 1 + Math.sin(elapsed * 2.2) * 0.006;
+        robotTorso.setAttribute(
+          'transform',
+          `translate(0, ${breathY.toFixed(2)}) scale(1, ${breathScale.toFixed(4)})`
+        );
+
+        // Rotação e inclinação 3D da cabeça
+        const headRotate = currentX * 14; // graus (-14 a +14)
+        const headShiftX = currentX * 12; // deslocamento lateral
+        const headShiftY = currentY * 8 + breathY * 0.75; // deslocamento vertical
+
+        robotHeadAnimated.setAttribute(
+          'transform',
+          `translate(${(-230 + headShiftX).toFixed(2)}, ${(-198 + headShiftY).toFixed(2)}) rotate(${headRotate.toFixed(2)}, 230, 198)`
+        );
+
+        // Parallax facial 3D: olhos e boca deslocam mais que a cúpula para simular profundidade esférica
+        const faceShiftX = currentX * 16;
+        const faceShiftY = currentY * 11;
+        robotFaceFeatures.setAttribute(
+          'transform',
+          `translate(${faceShiftX.toFixed(2)}, ${faceShiftY.toFixed(2)})`
+        );
+
+        // Movimento fino das pupilas/brilhos oculares
+        const pupilX = currentX * 4.2;
+        const pupilY = currentY * 3.5;
+        eyeLeftBall.setAttribute('cx', (pupilX * 0.6).toFixed(2));
+        eyeLeftBall.setAttribute('cy', (pupilY * 0.6).toFixed(2));
+        eyeRightBall.setAttribute('cx', (pupilX * 0.6).toFixed(2));
+        eyeRightBall.setAttribute('cy', (pupilY * 0.6).toFixed(2));
+
+        eyeLeftGlint.setAttribute('transform', `translate(${pupilX.toFixed(2)}, ${pupilY.toFixed(2)})`);
+        eyeRightGlint.setAttribute('transform', `translate(${pupilX.toFixed(2)}, ${pupilY.toFixed(2)})`);
+
+        // Balanço elástico das antenas
+        const antWave = Math.sin(elapsed * 3.1) * 2.5 - currentX * 6;
+        antennaLeft.setAttribute('transform', `rotate(${antWave.toFixed(2)}, 168, 108)`);
+        antennaRight.setAttribute('transform', `rotate(${(-antWave).toFixed(2)}, 292, 108)`);
+
+        // Parallax nas camadas de fundo
+        parallaxLayers.forEach((layer) => {
+          const depth = parseFloat(layer.getAttribute('data-depth') || '0.03');
+          const px = -currentX * 420 * depth;
+          const py = -currentY * 320 * depth;
+          layer.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+
+      // Piscar natural dos olhos em intervalos aleatórios
+      const eyelidLeft = document.getElementById('eyelid-left');
+      const eyelidRight = document.getElementById('eyelid-right');
+
+      function triggerBlink() {
+        eyelidLeft.setAttribute('ry', '18');
+        eyelidRight.setAttribute('ry', '18');
+
+        setTimeout(() => {
+          eyelidLeft.setAttribute('ry', '0');
+          eyelidRight.setAttribute('ry', '0');
+        }, 135);
+
+        // Ocasionalmente dá uma piscada dupla
+        if (Math.random() > 0.72) {
+          setTimeout(() => {
+            eyelidLeft.setAttribute('ry', '18');
+            eyelidRight.setAttribute('ry', '18');
+            setTimeout(() => {
+              eyelidLeft.setAttribute('ry', '0');
+              eyelidRight.setAttribute('ry', '0');
+            }, 120);
+          }, 260);
+        }
+
+        const nextBlink = Math.random() * 3500 + 2400;
+        setTimeout(triggerBlink, nextBlink);
+      }
+
+      setTimeout(triggerBlink, 2200);
+    })();
+
+    /**
+     * 3. CARROSSEL INTERATIVO DE PRODUTOS NA PLATAFORMA HOLOGRÁFICA
+     */
+    (function initProductCarousel() {
+      const slides = [
+        {
+          caption: 'iPhones, Tampas, Carcaças e Componentes',
+          svg: `
+            <svg viewBox="0 0 280 175" class="w-full h-full overflow-visible drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]">
+              <!-- iPhone Branco (Esquerda) -->
+              <g transform="translate(22, 16)">
+                <rect x="0" y="0" width="66" height="136" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                <rect x="6" y="6" width="26" height="28" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                <circle cx="13" cy="13" r="4.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" />
+                <circle cx="13" cy="26" r="4.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" />
+                <circle cx="24" cy="19.5" r="4.5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" />
+                <circle cx="33" cy="68" r="7" fill="#cbd5e1" opacity="0.8" />
+              </g>
+              <!-- iPhone Grafite (Centro-Esquerda sobreposto) -->
+              <g transform="translate(76, 10)">
+                <rect x="0" y="0" width="68" height="140" rx="12" fill="#334155" stroke="#64748b" stroke-width="2" />
+                <rect x="6" y="6" width="27" height="29" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1" />
+                <circle cx="13" cy="13" r="4.8" fill="#090d16" stroke="#64748b" stroke-width="1.2" />
+                <circle cx="13" cy="26" r="4.8" fill="#090d16" stroke="#64748b" stroke-width="1.2" />
+                <circle cx="25" cy="19.5" r="4.8" fill="#090d16" stroke="#64748b" stroke-width="1.2" />
+                <circle cx="34" cy="70" r="7.5" fill="#0f172a" opacity="0.7" />
+              </g>
+              <!-- Microchip SMD -->
+              <g transform="translate(152, 62) rotate(-14)">
+                <rect x="0" y="0" width="62" height="44" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+                <rect x="8" y="8" width="46" height="28" rx="2" fill="#1e293b" />
+                <!-- Pinos metálicos -->
+                <path d="M 8 44 v 8 M 16 44 v 8 M 24 44 v 8 M 32 44 v 8 M 40 44 v 8 M 48 44 v 8 M 54 44 v 8" stroke="#e2e8f0" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M 8 -8 v 8 M 16 -8 v 8 M 24 -8 v 8 M 32 -8 v 8 M 40 -8 v 8 M 48 -8 v 8 M 54 -8 v 8" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <!-- Capacitor Eletrolítico Azul -->
+              <g transform="translate(226, 38) rotate(8)">
+                <rect x="0" y="0" width="28" height="68" rx="6" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5" />
+                <rect x="4" y="2" width="6" height="64" rx="3" fill="#bae6fd" opacity="0.55" />
+                <ellipse cx="14" cy="2" rx="13" ry="4" fill="#cbd5e1" />
+                <line x1="9" y1="68" x2="9" y2="92" stroke="#e2e8f0" stroke-width="2.5" />
+                <line x1="19" y1="68" x2="19" y2="88" stroke="#94a3b8" stroke-width="2.5" />
+              </g>
+              <!-- Resistor Axial -->
+              <g transform="translate(158, 134)">
+                <line x1="0" y1="9" x2="72" y2="9" stroke="#e2e8f0" stroke-width="2.5" />
+                <rect x="18" y="2" width="36" height="14" rx="6" fill="#fde68a" stroke="#d97706" stroke-width="1" />
+                <rect x="24" y="2" width="3.5" height="14" fill="#dc2626" />
+                <rect x="31" y="2" width="3.5" height="14" fill="#7c2d12" />
+                <rect x="38" y="2" width="3.5" height="14" fill="#2563eb" />
+                <rect x="46" y="2" width="3" height="14" fill="#f59e0b" />
+              </g>
+            </svg>
+          `
+        },
+        {
+          caption: 'Telas OLED, Displays Originais & Touch',
+          svg: `
+            <svg viewBox="0 0 280 175" class="w-full h-full overflow-visible drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]">
+              <defs>
+                <linearGradient id="oledScreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00f0ff" />
+                  <stop offset="50%" stop-color="#0284c7" />
+                  <stop offset="100%" stop-color="#312e81" />
+                </linearGradient>
+              </defs>
+              <!-- Display Frontal -->
+              <g transform="translate(65, 10)">
+                <rect x="0" y="0" width="76" height="146" rx="13" fill="#090d16" stroke="#38bdf8" stroke-width="2" />
+                <rect x="5" y="5" width="66" height="136" rx="10" fill="url(#oledScreen)" />
+                <rect x="27" y="9" width="22" height="6" rx="3" fill="#090d16" />
+                <path d="M 10 125 L 65 25 L 70 135 Z" fill="#ffffff" opacity="0.2" />
+              </g>
+              <!-- Cabo Flex Dourado -->
+              <g transform="translate(152, 42)">
+                <path d="M 0 15 H 45 V 65 H 75" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linejoin="round" />
+                <path d="M 0 15 H 45 V 65 H 75" fill="none" stroke="#fef08a" stroke-width="4" stroke-dasharray="4 4" />
+                <rect x="65" y="53" width="24" height="24" rx="3" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5" />
+              </g>
+            </svg>
+          `
+        },
+        {
+          caption: 'Baterias de Alta Capacidade & Conectores',
+          svg: `
+            <svg viewBox="0 0 280 175" class="w-full h-full overflow-visible drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]">
+              <!-- Bateria Li-Ion -->
+              <g transform="translate(55, 22)">
+                <rect x="0" y="0" width="84" height="128" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+                <rect x="8" y="10" width="68" height="108" rx="4" fill="#0f172a" />
+                <!-- Barra de carga verde neon -->
+                <rect x="18" y="34" width="48" height="64" rx="4" fill="#76ff03" opacity="0.85" />
+                <path d="M 44 46 L 34 68 H 44 L 40 86 L 54 64 H 44 Z" fill="#020c1b" />
+                <text x="42" y="25" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">LI-ION 100%</text>
+              </g>
+              <!-- Conector Dock Lightning / USB-C -->
+              <g transform="translate(162, 55)">
+                <rect x="0" y="20" width="56" height="32" rx="6" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+                <rect x="52" y="26" width="22" height="20" rx="3" fill="#94a3b8" />
+                <path d="M 12 20 V 5 H 35" fill="none" stroke="#f59e0b" stroke-width="8" stroke-linejoin="round" />
+              </g>
+            </svg>
+          `
+        },
+        {
+          caption: 'Ferramentas, Microscópios & Insumos',
+          svg: `
+            <svg viewBox="0 0 280 175" class="w-full h-full overflow-visible drop-shadow-[0_12px_18px_rgba(0,0,0,0.65)]">
+              <!-- Ferro de Solda / Estação -->
+              <g transform="translate(45, 35) rotate(-25)">
+                <rect x="0" y="25" width="75" height="20" rx="6" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5" />
+                <rect x="75" y="30" width="42" height="10" fill="#94a3b8" />
+                <polygon points="117,30 142,35 117,40" fill="#f8fafc" />
+              </g>
+              <!-- Chave de Precisão -->
+              <g transform="translate(155, 22) rotate(18)">
+                <rect x="0" y="0" width="22" height="75" rx="8" fill="#76ff03" stroke="#1b4d00" stroke-width="1.5" />
+                <rect x="8" y="75" width="6" height="48" fill="#e2e8f0" />
+              </g>
+              <!-- Pinça Antiestática ESD -->
+              <g transform="translate(198, 42) rotate(12)">
+                <path d="M 8 0 L 0 95 M 14 0 L 22 95" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round" />
+                <rect x="4" y="0" width="14" height="14" rx="3" fill="#0f172a" />
+              </g>
+            </svg>
+          `
+        }
+      ];
+
+      let currentIndex = 0;
+      const visualEl = document.getElementById('carousel-visual');
+      const captionEl = document.getElementById('carousel-caption');
+      const dots = document.querySelectorAll('.carousel-dot');
+      const prevBtn = document.getElementById('carousel-prev');
+      const nextBtn = document.getElementById('carousel-next');
+
+      function renderSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        visualEl.style.opacity = '0';
+        visualEl.style.transform = 'scale(0.92)';
+
+        setTimeout(() => {
+          visualEl.innerHTML = slides[currentIndex].svg;
+          captionEl.textContent = slides[currentIndex].caption;
+          visualEl.style.opacity = '1';
+          visualEl.style.transform = 'scale(1)';
+        }, 140);
+
+        dots.forEach((dot, idx) => {
+          if (idx === currentIndex) {
+            dot.className = 'carousel-dot w-3 h-3 rounded-full bg-[#22e6ff] shadow-[0_0_10px_#22e6ff] transition-all cursor-pointer';
+          } else {
+            dot.className = 'carousel-dot w-2.5 h-2.5 rounded-full bg-slate-400/60 hover:bg-cyan-300 transition-all cursor-pointer';
+          }
+        });
+      }
+
+      prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = parseInt(dot.getAttribute('data-index'), 10);
+          renderSlide(idx);
+        });
+      });
+
+      // Inicializa o primeiro slide
+      visualEl.innerHTML = slides[0].svg;
+    })();
+
+    /**
+     * 4. FEEDBACK INTERATIVO DO FORMULÁRIO GLASSMORPHISM
+     */
+    (function initContactForm() {
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('input-nome').value.trim();
+        const email = document.getElementById('input-email').value.trim();
+        const mensagem = document.getElementById('input-mensagem').value.trim();
+
+        const texto =
+          'Olá! Meu nome é ' + nome + '.\n' +
+          'E-mail: ' + email + '\n' +
+          'Mensagem: ' + mensagem;
+        window.open('https://wa.me/5521995871966?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+
+        feedback.textContent = `Obrigado, ${nome || 'cliente'}! Recebemos seu contato.`;
+        feedback.classList.remove('opacity-0');
+        feedback.classList.add('opacity-100');
+
+        form.reset();
+
+        setTimeout(() => {
+          feedback.classList.remove('opacity-100');
+          feedback.classList.add('opacity-0');
+        }, 4200);
+      });
+    })();
+  </script>
+</body>
+</html>
